@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-framework\n"
-"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"Report-Msgid-Bugs-To: https://github.com/Morii-OS/mori-framework/issues\n"
 "POT-Creation-Date: 2026-10-19 23:15+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
