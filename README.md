@@ -1,8 +1,6 @@
-# Cutefish Framework
+# Mori Framework
 
-Shared system APIs for Cutefish components and applications, on the
-[cutefish-toolkit](https://github.com/cutefishos/cutefish-toolkit) base
-library:
+The shared system libraries of the Mori desktop, on the [cutefish-toolkit](https://github.com/cutefishos/cutefish-toolkit) base library: clients of the system services, the file library, and the PDF reader built on PDFium. Every Mori application links against at least one of the three.
 
 - `clients/`: clients of system services (accounts, appearance, audio,
   BlueZ, display, NetworkManager, power profiles, time and date, UPower), one
@@ -53,3 +51,25 @@ sudo make install
 BSD-3-Clause; see [LICENSE](LICENSE). PDFium, built into `cutefish-pdf`, is
 under its own BSD-style licence, in `third_party/pdfium/LICENSE` once
 fetched; its bundled AGG 2.3 under the notices in its sources.
+
+## Part of Mori OS
+
+Mori OS is a personal Linux distribution for people at home on a Mac. Its desktop
+is derived from the [Cutefish](https://github.com/cutefishos) desktop, and this
+repository is Mori's copy of
+[`cutefishos/cutefish-framework`](https://github.com/cutefishos/cutefish-framework).
+
+**Naming.** The CMake packages (`CutefishClients`, `CutefishFiles`, `CutefishPdf`) and the `cutefish_*` headers stay as they are: they are what `find_package` and every consumer in the desktop look for, and the Debian package names that other software depends on are built from them.
+
+**Provenance.** No commit was rewritten and no licence header was changed during
+the migration, so `git log` and `git blame` in this repository still name the
+original authors. The licence terms of each component and the record of what Mori
+is built on live in
+[`mori-os`](https://github.com/Morii-OS/mori-os) — see
+[docs/architecture.md](https://github.com/Morii-OS/mori-os/blob/main/docs/architecture.md)
+for how the pieces fit.
+
+**Build.** This repository is compiled and tested by Mori's own continuous
+integration, the reusable workflows in
+[`Morii-OS/.github`](https://github.com/Morii-OS/.github), against Mori sources on
+every push and pull request.
