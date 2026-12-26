@@ -55,3 +55,6 @@ build/*
 # Fetched by scripts/fetch-pdfium.sh.
 /third_party/pdfium/
 /third_party/pdfium-deps/
+/third_party/pdfium.provenance
+/third_party/.pdfium-fetch/
+/third_party/include.tar.gz*
