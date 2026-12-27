@@ -56,5 +56,11 @@ build/*
 /third_party/pdfium/
 /third_party/pdfium-deps/
 /third_party/pdfium.provenance
+/third_party/pdfium-deps.provenance
+/third_party/pdfium-deps.revision
 /third_party/.pdfium-fetch/
+/third_party/.pdfium-deps.staging
+/third_party/.pdfium-deps.staging.archive.*
+/third_party/.pdfium-deps.record
+/third_party/.pdfium-deps.provenance
 /third_party/include.tar.gz*
