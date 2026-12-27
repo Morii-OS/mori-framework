@@ -17,5 +17,8 @@ include(CutefishFrameworkHelpers)
 add_subdirectory(clients)
 add_subdirectory(files)
 add_subdirectory(pdf)
+if(BUILD_TESTING)
+    add_subdirectory(tests)
+endif()
 
 cutefish_add_translations(cutefish-framework SOURCES clients common files)

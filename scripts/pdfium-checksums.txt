@@ -1,0 +1,44 @@
+# SHA-256 of every file scripts/fetch-pdfium.sh puts in third_party/pdfium-deps.
+# The list is what `sha256sum --check --strict` reads, so the paths are relative
+# to that directory: a file that appears there which is not named here, or one
+# named here which is missing, stops the fetch. Nothing of the script's own lives
+# inside that directory — the revision stamp and the provenance are written
+# beside it, so what is inside is upstream's files and nothing else.
+#
+# Measured on 2026-12-27, twice each, from the URLs below. The dragonbox and
+# fast_float entries were also measured a second way, from the projects' own
+# repositories on github.com at the same revisions, and agreed file for file:
+#
+#   git init w && git -C w fetch --depth 1 https://github.com/jk-jeon/dragonbox \
+#       beeeef91cf6fef89a4d4ba5e95d47ca64ccb3a44
+#   git -C w checkout --detach beeeef91cf6fef89a4d4ba5e95d47ca64ccb3a44
+#   ( cd w && find include -type f | sort | xargs sha256sum )
+#
+# (and the same for https://github.com/fastfloat/fast_float at
+# 42f254836ee416ffcf2f4e6576260003ac33d48c).
+#
+# The two build headers come from a gitiles endpoint that serves them base64
+# encoded, so the values here are of the decoded file, which is what lands in
+# pdfium-deps. Each one was checked against the object the pinned revision names
+# in the same repository, fetched over git: `git ls-tree 0c62137b8623a3fab2c6aa5d7c94f719b3aa31f6
+# build_config.h` gives blob 0e3bcb4558393b36ac8b5b62693ed1fcbdf13e6b, and
+# `git hash-object` of the downloaded bytes gives the same id, so the file served
+# over HTTP is the object the revision holds. The same was done for buildflag.h
+# (blob 634697986ceae78f0c9239e8824f40f551332b8c).
+#
+# What is NOT pinned here is PDFium's own tree: that checkout arrives over git at
+# a revision whose tree hash is pinned in scripts/fetch-pdfium.sh, which git
+# verifies as it fetches.
+c6e3501edea0833a2ef1b50f5cd27e151d58198af0523fa4d91ebd62a1be2039  build/build_config.h
+40538acaa9b39d0f68e895503752bde340f8ea1cdb67a87bfaee865dba54c5cd  build/buildflag.h
+5480d282648ba168b13cd4b78bd928e992ea5a45b4ce17c45c06781025178509  dragonbox/include/dragonbox/dragonbox.h
+4f1b5b908f725a755436c0d3fc22a49544c7405ab3cf50e181215f891f8333a9  dragonbox/include/dragonbox/dragonbox_to_chars.h
+d3f3607d4e7aa0279322a4a847f8d5f937634b8938daa4c0f785d69981a91120  fast_float/include/fast_float/ascii_number.h
+ba39c5d8d8c8fe9ca8d7300aea8392a4367fd60689a9b8e3268aadceca729e53  fast_float/include/fast_float/bigint.h
+2dd2dc5f98a8f1a78813e62d47e82a19ebe42af726356723d60f6eb387c6dd38  fast_float/include/fast_float/constexpr_feature_detect.h
+5f4d50ddfac62add34b6682fc0cded2af3e875716aeaa3c9bfdee0a87d9e797c  fast_float/include/fast_float/decimal_to_binary.h
+69fb10f59005eabf0d44a5caf4733fd97a3838a8ac7090c4dc6e3e9e61a31ac3  fast_float/include/fast_float/digit_comparison.h
+fec4c0dc177fb3986a9007824c81fb93338ef83a6dba23325d430174a8686ce1  fast_float/include/fast_float/fast_float.h
+c18e0a0a2513215730557cc1dd53541cacd72855ddc0287934e78b364f989edb  fast_float/include/fast_float/fast_table.h
+63c9b24f189b98389e2f2b422419e0b037369e9d830fca3558af3980f6f34657  fast_float/include/fast_float/float_common.h
+f7435c8f2fafd6ef024869f862eca442963d7bb4fde468b38d46303eddf5a74c  fast_float/include/fast_float/parse_number.h
