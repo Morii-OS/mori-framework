@@ -56,6 +56,10 @@ public:
     void setFontPointSize(double size);
     std::string fontFamily() const;
     void setFontFamily(const std::string& family);
+    // How heavy the family is drawn: 400, 500, 600 or 700. The service keeps it
+    // as a number so the same value reaches Qt, pango and the GTK settings.
+    int fontWeight() const;
+    void setFontWeight(int weight);
     std::string fixedFontFamily() const;
     void setFixedFontFamily(const std::string& family);
     // hintStyle: hintnone, hintslight, hintmedium or hintfull.

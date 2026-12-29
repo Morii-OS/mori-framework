@@ -28,7 +28,8 @@ Appearance::Appearance()
                                "userWallpapersChanged", "wallpaperFoldersChanged", "continuousCornersChanged",
                                "reduceTransparencyChanged", "coloredWindowControlsChanged", "accentColorChanged", "backgroundTypeChanged",
                                "backgroundColorChanged", "cursorThemeChanged", "cursorSizeChanged",
-                               "iconThemeChanged", "systemFontPointSizeChanged", "systemFontChanged"}) {
+                               "iconThemeChanged", "systemFontPointSizeChanged", "systemFontChanged",
+                               "systemFontWeightChanged"}) {
         m_matches.push_back(m_service.onSignal(member, [this](const dbus::Message&) { reload(); }));
     }
     m_matches.push_back(m_service.onSignal("wallpaperFolderImagesChanged", [this](const dbus::Message& message) {
@@ -153,6 +154,18 @@ void Appearance::setFontFamily(const std::string& family)
     if (family.empty())
         return;
     m_service.send("setSystemFont", family);
+}
+
+// The service holds the weight as a number, so that a caller choosing between
+// Regular, Medium, Semibold and Bold never has to know the words pango wants.
+int Appearance::fontWeight() const
+{
+    return value<int32_t>("systemFontWeight", 400);
+}
+
+void Appearance::setFontWeight(int weight)
+{
+    m_service.send("setSystemFontWeight", int32_t(weight));
 }
 
 std::string Appearance::fixedFontFamily() const
