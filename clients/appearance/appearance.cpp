@@ -28,7 +28,7 @@ Appearance::Appearance()
                                "userWallpapersChanged", "wallpaperFoldersChanged", "continuousCornersChanged",
                                "reduceTransparencyChanged", "coloredWindowControlsChanged", "accentColorChanged", "backgroundTypeChanged",
                                "backgroundColorChanged", "cursorThemeChanged", "cursorSizeChanged",
-                               "iconThemeChanged", "systemFontPointSizeChanged", "systemFontChanged",
+                               "cursorFollowsThemeChanged", "iconThemeChanged", "systemFontPointSizeChanged", "systemFontChanged",
                                "systemFontWeightChanged"}) {
         m_matches.push_back(m_service.onSignal(member, [this](const dbus::Message&) { reload(); }));
     }
@@ -209,6 +209,16 @@ void Appearance::setCursorTheme(const std::string& name)
     if (name.empty())
         return;
     m_service.send("setCursorTheme", name);
+}
+
+bool Appearance::cursorFollowsTheme() const
+{
+    return value<bool>("cursorFollowsTheme", false);
+}
+
+void Appearance::setCursorFollowsTheme(bool follows)
+{
+    m_service.send("setCursorFollowsTheme", follows);
 }
 
 int Appearance::cursorSize() const

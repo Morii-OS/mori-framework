@@ -69,6 +69,11 @@ public:
     void setIconTheme(const std::string& name);
     std::string cursorTheme() const;
     void setCursorTheme(const std::string& name);
+    // Whether the pointer theme is the tone the light or dark mode calls for. Off,
+    // the name above is the whole answer; on, the service rewrites it as the mode
+    // changes, so the pointer turns with everything else.
+    bool cursorFollowsTheme() const;
+    void setCursorFollowsTheme(bool follows);
     int cursorSize() const;
     void setCursorSize(int size);
 
