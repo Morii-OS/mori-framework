@@ -28,6 +28,7 @@ Appearance::Appearance()
                                "userWallpapersChanged", "wallpaperFoldersChanged", "continuousCornersChanged",
                                "reduceTransparencyChanged", "coloredWindowControlsChanged", "accentColorChanged", "backgroundTypeChanged",
                                "backgroundColorChanged", "cursorThemeChanged", "cursorSizeChanged",
+                               "wallpaperConceptChanged",
                                "cursorFollowsThemeChanged", "iconThemeChanged", "systemFontPointSizeChanged", "systemFontChanged",
                                "systemFontWeightChanged"}) {
         m_matches.push_back(m_service.onSignal(member, [this](const dbus::Message&) { reload(); }));
@@ -241,6 +242,36 @@ void Appearance::setWallpaper(const std::string& path)
     if (path.empty())
         return;
     m_service.send("setWallpaper", path);
+}
+
+std::string Appearance::wallpaperConcept() const
+{
+    return value<std::string>("wallpaperConcept", {});
+}
+
+void Appearance::setWallpaperConcept(const std::string& id)
+{
+    if (id.empty())
+        return;
+    m_service.send("setWallpaperConcept", id);
+}
+
+std::vector<WallpaperDesign> Appearance::wallpaperConcepts() const
+{
+    if (!m_available)
+        return {};
+
+    using Entry = std::tuple<std::string, std::string, std::string, std::string, std::string>;
+    const auto entries = m_service.call("wallpaperConcepts").value<std::vector<Entry>>().value_or(
+            std::vector<Entry>());
+
+    std::vector<WallpaperDesign> designs;
+    designs.reserve(entries.size());
+    for (const Entry& entry : entries) {
+        designs.push_back({std::get<0>(entry), std::get<1>(entry), std::get<2>(entry), std::get<3>(entry),
+                           std::get<4>(entry)});
+    }
+    return designs;
 }
 
 std::vector<std::string> Appearance::userWallpapers() const

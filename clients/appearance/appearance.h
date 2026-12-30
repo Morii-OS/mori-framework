@@ -11,6 +11,17 @@
 
 namespace cutefish::appearance {
 
+// One of the shipped wallpaper designs, as mori-wallpapers' catalogue names it. The design is what
+// the user chose; the two files are how it looks in each tone, and the service puts up the one the
+// current tone calls for.
+struct WallpaperDesign {
+    std::string id;
+    std::string title;
+    std::string note;
+    std::string light;
+    std::string dark;
+};
+
 // The session's look, as org.cutefish.Services.Appearance keeps it: dark
 // mode, accent colour, fonts, icon and cursor themes and the wallpaper. The
 // values are read when the service appears and kept up to date from its
@@ -79,6 +90,12 @@ public:
 
     std::string wallpaper() const;
     void setWallpaper(const std::string& path);
+    // The design the wallpaper is a half of, empty for a photograph or the user's own picture.
+    std::string wallpaperConcept() const;
+    void setWallpaperConcept(const std::string& id);
+    // The shipped designs, in catalogue order. Asked for rather than cached, because the set is data
+    // another package installs and an update can change it while the session runs.
+    std::vector<WallpaperDesign> wallpaperConcepts() const;
     std::vector<std::string> userWallpapers() const;
     void removeUserWallpaper(const std::string& path);
     std::vector<std::string> wallpaperFolders() const;
