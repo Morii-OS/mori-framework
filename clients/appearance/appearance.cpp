@@ -28,7 +28,9 @@ Appearance::Appearance()
                                "userWallpapersChanged", "wallpaperFoldersChanged", "continuousCornersChanged",
                                "reduceTransparencyChanged", "coloredWindowControlsChanged", "accentColorChanged", "backgroundTypeChanged",
                                "backgroundColorChanged", "cursorThemeChanged", "cursorSizeChanged",
-                               "iconThemeChanged", "systemFontPointSizeChanged", "systemFontChanged"}) {
+                               "wallpaperConceptChanged",
+                               "cursorFollowsThemeChanged", "iconThemeChanged", "systemFontPointSizeChanged", "systemFontChanged",
+                               "systemFontWeightChanged"}) {
         m_matches.push_back(m_service.onSignal(member, [this](const dbus::Message&) { reload(); }));
     }
     m_matches.push_back(m_service.onSignal("wallpaperFolderImagesChanged", [this](const dbus::Message& message) {
@@ -155,6 +157,18 @@ void Appearance::setFontFamily(const std::string& family)
     m_service.send("setSystemFont", family);
 }
 
+// The service holds the weight as a number, so that a caller choosing between
+// Regular, Medium, Semibold and Bold never has to know the words pango wants.
+int Appearance::fontWeight() const
+{
+    return value<int32_t>("systemFontWeight", 400);
+}
+
+void Appearance::setFontWeight(int weight)
+{
+    m_service.send("setSystemFontWeight", int32_t(weight));
+}
+
 std::string Appearance::fixedFontFamily() const
 {
     return value<std::string>("systemFixedFont", {});
@@ -198,6 +212,16 @@ void Appearance::setCursorTheme(const std::string& name)
     m_service.send("setCursorTheme", name);
 }
 
+bool Appearance::cursorFollowsTheme() const
+{
+    return value<bool>("cursorFollowsTheme", false);
+}
+
+void Appearance::setCursorFollowsTheme(bool follows)
+{
+    m_service.send("setCursorFollowsTheme", follows);
+}
+
 int Appearance::cursorSize() const
 {
     return value<int32_t>("cursorSize", 24);
@@ -218,6 +242,36 @@ void Appearance::setWallpaper(const std::string& path)
     if (path.empty())
         return;
     m_service.send("setWallpaper", path);
+}
+
+std::string Appearance::wallpaperConcept() const
+{
+    return value<std::string>("wallpaperConcept", {});
+}
+
+void Appearance::setWallpaperConcept(const std::string& id)
+{
+    if (id.empty())
+        return;
+    m_service.send("setWallpaperConcept", id);
+}
+
+std::vector<WallpaperDesign> Appearance::wallpaperConcepts() const
+{
+    if (!m_available)
+        return {};
+
+    using Entry = std::tuple<std::string, std::string, std::string, std::string, std::string>;
+    const auto entries = m_service.call("wallpaperConcepts").value<std::vector<Entry>>().value_or(
+            std::vector<Entry>());
+
+    std::vector<WallpaperDesign> designs;
+    designs.reserve(entries.size());
+    for (const Entry& entry : entries) {
+        designs.push_back({std::get<0>(entry), std::get<1>(entry), std::get<2>(entry), std::get<3>(entry),
+                           std::get<4>(entry)});
+    }
+    return designs;
 }
 
 std::vector<std::string> Appearance::userWallpapers() const
