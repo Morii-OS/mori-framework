@@ -159,9 +159,12 @@ void Appearance::setFontFamily(const std::string& family)
 
 // The service holds the weight as a number, so that a caller choosing between
 // Regular, Medium, Semibold and Bold never has to know the words pango wants.
+// With no service to answer, the answer is the weight a session starts on -
+// Semibold - so a window drawn before the service replies is not lighter than
+// the same window once it has.
 int Appearance::fontWeight() const
 {
-    return value<int32_t>("systemFontWeight", 400);
+    return value<int32_t>("systemFontWeight", 600);
 }
 
 void Appearance::setFontWeight(int weight)
